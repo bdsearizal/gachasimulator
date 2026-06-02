@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&family=Google+Sans+Code:wght@400;500;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iron Throne Relic Summon</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Google Sans Code', Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    background:
+    radial-gradient(circle at top,#3b2412 0%,#1a120c 35%,#080605 100%);
+    color:#fff;
+    min-height:100vh;
+    padding:20px;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?q=80&w=2070&auto=format&fit=crop') center/cover;
+    opacity:0.08;
+    z-index:-1;
+}
+
+h1{
+    font-family:'DynaPuff', cursive;
+    text-align:center;
+    font-size:42px;
+    color:#f2c572;
+    text-shadow:0 0 12px #ffcf70,0 0 30px #8a5a21;
+}
+
+.subtitle{
+    text-align:center;
+    color:#e6d7c1;
+    margin-top:10px;
+}
+
+.container{
+    display:grid;
+    width:100%;
+    max-width:1400px;
+    grid-template-columns:repeat(2,minmax(420px,1fr));
+    gap:70px;
+    margin-top:70px;
+}
+
+.card{
+    width:100%;
+    background:rgba(31,20,13,0.93);
+    border:1px solid rgba(201,151,63,0.45);
+    border-radius:20px;
+    padding:22px;
+    backdrop-filter:blur(10px);
+    box-shadow:
+    0 0 25px rgba(201,151,63,0.2),
+    inset 0 0 20px rgba(255,255,255,0.03);
+    transition:0.3s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card:hover{
+    transform:translateY(-3px);
+    box-shadow:
+    0 0 30px rgba(201,151,63,0.35),
+    inset 0 0 20px rgba(255,255,255,0.05);
+}
+
+.card::after{
+    content:'';
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:radial-gradient(circle,#d4a24a55 0%,transparent 70%);
+    top:-80px;
+    right:-80px;
+}
+
+.card h2{
+    color:#f0c46b;
+    margin-bottom:16px;
+    font-size:24px;
+    text-shadow:0 0 10px rgba(255,209,102,0.4);
+}
+
+input,select,button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:12px;
+    border:none;
+    transition:0.25s;
+}
+
+input,select{
+    background:#0f172a;
+    color:white;
+    border:1px solid #1e3a5f;
+}
+
+input:focus,select:focus{
+    outline:none;
+    transform:scale(1.02);
+    border-color:#c9973f;
+    box-shadow:0 0 15px rgba(201,151,63,0.5);
+}
+
+button{
+    background:linear-gradient(90deg,#9b6a2f,#5a3414);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    letter-spacing:0.5px;
+}
+
+button:hover{
+    transform:translateY(-2px) scale(1.02);
+    box-shadow:0 0 18px rgba(201,151,63,0.7);
+}
+
+button:active{
+    transform:scale(0.96);
+}
+
+button::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);
+    transition:0.5s;
+}
+
+button:hover::before{
+    left:100%;
+}
+
+.rate-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.table{
+    width:100%;
+    margin-top:16px;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:12px;
+}
+
+.table th,.table td{
+    border:1px solid #24456d;
+    padding:10px;
+    text-align:center;
+}
+
+.table th{
+    background:#3d2815;
+    color:#f3d08a;
+}
+
+.table tr:nth-child(even){
+    background:rgba(255,255,255,0.03);
+}
+
+.result-box{
+    margin-top:16px;
+    padding:14px;
+    border-radius:14px;
+    background:#0b1220;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+.small-btn{
+    width:auto;
+    padding:6px 10px;
+    font-size:12px;
+}
+
+.warning{
+    color:#ff6b6b;
+    margin-top:10px;
+}
+
+.success{
+    color:#4ade80;
+    margin-top:10px;
+}
+
+.history-item{
+    background:#111827;
+    padding:10px;
+    margin-top:8px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+.bar{
+    height:20px;
+    border-radius:8px;
+    margin-top:5px;
+    background:linear-gradient(90deg,#ffd166,#ff7b00);
+    box-shadow:0 0 10px rgba(255,183,0,0.5);
+}
+
+.item-icon{
+    width:34px;
+    height:34px;
+    border-radius:8px;
+    object-fit:cover;
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 0 10px rgba(0,170,255,0.35);
+}
+
+.item-wrap{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+@media(max-width:900px){
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    h1{
+        font-size:30px;
+    }
+}
+@keyframes spin{
+    from{transform:rotate(0deg) scale(1);}
+    50%{transform:rotate(180deg) scale(1.08);}
+    to{transform:rotate(360deg) scale(1);}
+}
+
+@keyframes reveal{
+    0%{opacity:0;transform:translateY(20px) scale(0.8);}
+    100%{opacity:1;transform:translateY(0) scale(1);}
+}
+
+.reveal-card{
+    animation:reveal 0.6s ease;
+}
+</style>
+</head>
+<body>
+
+<h1>Iron Throne Relic Summon</h1>
+<p class="subtitle">Summon legendary relics, mythical weapons, and royal treasures from the Seven Kingdoms.</p>
+
+<div class="container">
+
+<div class="card">
+<h2>Rate Settings</h2>
+<div class="rate-grid">
+<div>
+<label>SSR %</label>
+<input type="number" id="ssrRate" value="1" min="0">
+</div>
+<div>
+<label>SR %</label>
+<input type="number" id="srRate" value="9" min="0">
+</div>
+<div>
+<label>R %</label>
+<input type="number" id="rRate" value="30" min="0">
+</div>
+<div>
+<label>N %</label>
+<input type="number" id="nRate" value="60" min="0">
+</div>
+</div>
+
+<div style="margin-top:15px;">
+<label style="display:flex;align-items:center;gap:10px;">
+<input type="checkbox" id="pityToggle" checked style="width:auto;transform:scale(1.2);">
+Enable Pity System
+</label>
+<input type="number" id="pityInput" value="90" min="1" placeholder="Guaranteed SSR Every X Pulls">
+</div>
+
+<div id="rateValidation" class="success">Total Rate = 100%</div>
+</div>
+
+<div class="card">
+<h2>Relic Summon Arsenal</h2>
+<input type="text" id="itemName" placeholder="Item Name">
+<input type="text" id="itemIcon" placeholder="Item Icon Image URL">
+<select id="itemRarity">
+<option value="SSR">SSR</option>
+<option value="SR">SR</option>
+<option value="R">R</option>
+<option value="N">N</option>
+</select>
+<button onclick="addItem()">+ Add Item</button>
+
+<table class="table">
+<thead>
+<tr>
+<th>Item</th>
+<th>Rarity</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="itemTable"></tbody>
+</table>
+</div>
+
+<div class="card">
+<h2>Playable Relic Summon Chamber</h2>
+<input type="number" id="rollCount" placeholder="Number of Rolls" value="100">
+<input type="number" id="rollPrice" placeholder="Price Per Roll" value="0.6">
+<button onclick="startSimulation()">⚔️ Begin Summon Ritual ⚔️</button>
+<div id="summonAnimation" style="display:none;margin-top:20px;text-align:center;">
+    <div id="summonCircle" style="width:120px;height:120px;margin:auto;border-radius:50%;border:5px solid #d4a24a;animation:spin 1s linear infinite;box-shadow:0 0 30px rgba(212,162,74,0.8);"></div>
+    <p style="margin-top:15px;color:#f0c46b;font-size:18px;">Summoning Ancient Relics...</p>
+</div>
+<button onclick="exportLatestCSV()">Export Latest Pull Result CSV</button>
+
+<div id="simulationResult"></div>
+</div>
+
+<div class="card">
+<h2>Kingdom Summoner POV</h2>
+<input type="number" id="budget" placeholder="Budget" value="60">
+<input type="number" id="povPrice" placeholder="Price Per Roll" value="0.6">
+<input type="number" id="simCount" placeholder="Simulation Count" value="1000">
+
+<label style="margin-top:10px;display:block;">Enable Free Roll Rule</label>
+<input type="checkbox" id="freeToggle">
+<input type="number" id="paidRollsReq" placeholder="Every X Paid Rolls" value="10">
+<input type="number" id="freeRollsGive" placeholder="Give Y Free Rolls" value="1">
+
+<button onclick="runPlayerPOV()">Run Monte Carlo Simulation</button>
+<button onclick="exportPOVCSV()">Export Player POV Summary CSV</button>
+
+<div id="povResult"></div>
+</div>
+
+<div class="card" style="grid-column:1/-1;max-width:900px;margin:auto;">
+<h2 style="text-align:center;">Simulation History</h2>
+<div id="history"></div>
+<button onclick="clearHistory()">Clear History</button>
+</div>
+
+</div>
+
+<script>
+let itemPool = [
+    {
+        name:'Dragon Flame Sword',
+        rarity:'SSR',
+        icon:'https://cdn-icons-png.flaticon.com/512/188/188987.png'
+    },
+    {
+        name:'Crown of the Iron King',
+        rarity:'SSR',
+        icon:'https://cdn-icons-png.flaticon.com/512/2583/2583349.png'
+    },
+    {
+        name:'Knight Royal Armor',
+        rarity:'SR',
+        icon:'https://cdn-icons-png.flaticon.com/512/1686/1686898.png'
+    },
+    {
+        name:'Ancient Battle Axe',
+        rarity:'SR',
+        icon:'https://cdn-icons-png.flaticon.com/512/2780/2780137.png'
+    },
+    {
+        name:'Hunter Long Bow',
+        rarity:'R',
+        icon:'https://cdn-icons-png.flaticon.com/512/3208/3208707.png'
+    },
+    {
+        name:'Castle Supply Chest',
+        rarity:'R',
+        icon:'https://cdn-icons-png.flaticon.com/512/3081/3081559.png'
+    },
+    {
+        name:'Bronze Coin Pack',
+        rarity:'N',
+        icon:'https://cdn-icons-png.flaticon.com/512/138/138292.png'
+    },
+    {
+        name:'Village Bread',
+        rarity:'N',
+        icon:'https://cdn-icons-png.flaticon.com/512/1046/1046786.png'
+    }
+];
+
+let latestResults = [];
+let playerName = '';
+let pityCounter = 0;
+let latestPOV = [];
+let historyData = [];
+
+function renderItems(){
+    const table = document.getElementById('itemTable');
+    table.innerHTML = '';
+
+    itemPool.forEach((item,index)=>{
+        table.innerHTML += `
+        <tr>
+            <td>
+<div class='item-wrap'>
+<img class='item-icon' src='${item.icon}' onerror="this.src='https://cdn-icons-png.flaticon.com/512/1828/1828884.png'">
+<span>${item.name}</span>
+</div>
+</td>
+            <td>${item.rarity}</td>
+            <td>
+                <button class="small-btn" onclick="editItem(${index})">Edit</button>
+                <button class="small-btn" onclick="deleteItem(${index})">Delete</button>
+            </td>
+        </tr>
+        `;
+    });
+}
+
+function addItem(){
+    const name = document.getElementById('itemName').value.trim();
+    const rarity = document.getElementById('itemRarity').value;
+
+    if(!name){
+        alert('Item name required');
+        return;
+    }
+
+    const icon = document.getElementById('itemIcon').value.trim() || 'https://cdn-icons-png.flaticon.com/512/1828/1828884.png';
+
+    itemPool.push({name, rarity, icon});
+    function askPlayerName(){
+    setTimeout(()=>{
+        let name = prompt('Welcome Traveler! Enter your player name:');
+
+        while(!name || name.trim()===''){
+            name = prompt('Player name is required to continue:');
+        }
+
+        playerName = name;
+
+        const subtitle = document.querySelector('.subtitle');
+        subtitle.innerHTML = `Welcome <strong>${playerName}</strong> — Forge your destiny and summon legendary treasures across the kingdoms!`;
+    },300);
+}
+
+renderItems();
+askPlayerName();
+
+    document.getElementById('itemName').value='';
+    document.getElementById('itemIcon').value='';
+}
+
+function deleteItem(index){
+    itemPool.splice(index,1);
+    renderItems();
+}
+
+function editItem(index){
+    const newName = prompt('Edit item name', itemPool[index].name);
+
+    if(newName){
+        itemPool[index].name = newName;
+        renderItems();
+    }
+}
+
+function validateRates(){
+    const ssr = Number(document.getElementById('ssrRate').value);
+    const sr = Number(document.getElementById('srRate').value);
+    const r = Number(document.getElementById('rRate').value);
+    const n = Number(document.getElementById('nRate').value);
+
+    const total = ssr + sr + r + n;
+
+    const validation = document.getElementById('rateValidation');
+
+    if(total !== 100){
+        validation.className='warning';
+        validation.innerText=`Total Rate = ${total}% (Must equal 100%)`;
+        return false;
+    }
+
+    validation.className='success';
+    validation.innerText='Total Rate = 100%';
+    return true;
+}
+
+function getRates(){
+    return {
+        SSR:Number(document.getElementById('ssrRate').value),
+        SR:Number(document.getElementById('srRate').value),
+        R:Number(document.getElementById('rRate').value),
+        N:Number(document.getElementById('nRate').value)
+    }
+}
+
+function rollRarity(rates){
+    const rand = Math.random()*100;
+
+    if(rand < rates.SSR) return 'SSR';
+    if(rand < rates.SSR + rates.SR) return 'SR';
+    if(rand < rates.SSR + rates.SR + rates.R) return 'R';
+    return 'N';
+}
+
+function getRandomItem(rarity){
+    const pool = itemPool.filter(item=>item.rarity===rarity);
+
+    if(pool.length===0) return null;
+
+    return pool[Math.floor(Math.random()*pool.length)];
+}
+
+function validateItemPool(rates){
+    for(let rarity in rates){
+        if(rates[rarity] > 0){
+            const exists = itemPool.some(item=>item.rarity===rarity);
+
+            if(!exists){
+                alert(`${rarity} rate is above 0 but no item exists in pool.`);
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+function startSimulation(){
+    document.getElementById('summonAnimation').style.display='block';
+
+    setTimeout(()=>{
+    if(!validateRates()) return;
+
+    const rates = getRates();
+
+    if(!validateItemPool(rates)) return;
+
+    const rollCount = Number(document.getElementById('rollCount').value);
+    const price = Number(document.getElementById('rollPrice').value);
+
+    if(rollCount <=0 || price <0){
+        alert('Invalid roll inputs');
+        return;
+    }
+
+    latestResults = [];
+
+    const rarityCount = {SSR:0, SR:0, R:0, N:0};
+    const itemSummary = {};
+
+    for(let i=1;i<=rollCount;i++){
+        let rarity;
+
+        pityCounter++;
+
+        const pityEnabled = document.getElementById('pityToggle').checked;
+        const pityLimit = Number(document.getElementById('pityInput').value);
+
+        if(pityEnabled && pityCounter >= pityLimit){
+            rarity = 'SSR';
+            pityCounter = 0;
+        } else {
+            rarity = rollRarity(rates);
+
+            if(rarity === 'SSR'){
+                pityCounter = 0;
+            }
+        }
+        const item = getRandomItem(rarity);
+
+        rarityCount[rarity]++;
+
+        if(item){
+            itemSummary[item.name] = (itemSummary[item.name] || 0) +1;
+        }
+
+        latestResults.push({
+            roll:i,
+            rarity,
+            item:item ? item.name : 'None',
+            cost:price
+        });
+    }
+
+    const mostCommon = Object.keys(rarityCount).reduce((a,b)=>rarityCount[a]>rarityCount[b]?a:b);
+
+    let html = `
+    <div class='result-box'>
+        <p><strong>Total Rolls:</strong> ${rollCount}</p>
+        <p><strong>Total Cost:</strong> $${(rollCount*price).toFixed(2)}</p>
+        <p><strong>SSR Count:</strong> ${rarityCount.SSR}</p>
+        <p><strong>Pity System:</strong> ${document.getElementById('pityToggle').checked ? `ON (Guaranteed SSR every ${document.getElementById('pityInput').value} pulls)` : 'OFF'}</p>
+        <p><strong>Most Common:</strong> ${mostCommon}</p>
+    </div>
+
+    <table class='table'>
+        <tr>
+            <th>Rarity</th>
+            <th>Configured Rate</th>
+            <th>Actual %</th>
+            <th>Count</th>
+        </tr>
+    `;
+
+    for(let rarity in rarityCount){
+        html += `
+        <tr>
+            <td>${rarity}</td>
+            <td>${rates[rarity]}%</td>
+            <td>${((rarityCount[rarity]/rollCount)*100).toFixed(2)}%</td>
+            <td>${rarityCount[rarity]}</td>
+        </tr>
+        `;
+    }
+
+    html += '</table>';
+
+    html += `<div class='result-box'><h3>Item Summary</h3>`;
+
+    for(let item in itemSummary){
+        html += `<p>${item}: ${itemSummary[item]}</p>`;
+    }
+
+    html += '</div>';
+
+    html += `
+    <div class='result-box'>
+        <h3>Visual Summary</h3>
+        ${Object.keys(rarityCount).map(r=>`
+            <p>${r}</p>
+            <div class='bar' style='width:${(rarityCount[r]/rollCount)*100}%'></div>
+        `).join('')}
+    </div>
+    `;
+
+    document.getElementById('simulationResult').innerHTML = html;
+
+    addHistory(`Single Simulation: ${rollCount} rolls | SSR: ${rarityCount.SSR}`);
+
+    document.getElementById('simulationResult').classList.add('reveal-card');
+
+    document.getElementById('summonAnimation').style.display='none';
+
+    },1500);
+}
+
+function runPlayerPOV(){
+    if(!validateRates()) return;
+
+    const rates = getRates();
+
+    const budget = Number(document.getElementById('budget').value);
+    const price = Number(document.getElementById('povPrice').value);
+    const simCount = Number(document.getElementById('simCount').value);
+
+    const freeToggle = document.getElementById('freeToggle').checked;
+    const paidReq = Number(document.getElementById('paidRollsReq').value);
+    const freeGive = Number(document.getElementById('freeRollsGive').value);
+
+    const paidRolls = Math.floor(budget/price);
+
+    let freeRolls = 0;
+
+    if(freeToggle && paidReq >0){
+        freeRolls = Math.floor(paidRolls/paidReq)*freeGive;
+    }
+
+    const totalRolls = paidRolls + freeRolls;
+
+    let successSSR = 0;
+    let zeroSSR = 0;
+    let totalSSR = 0;
+    let bestSSR = 0;
+    let worstSSR = Infinity;
+
+    latestPOV = [];
+
+    for(let sim=1;sim<=simCount;sim++){
+        let ssrCount = 0;
+
+        for(let r=0;r<totalRolls;r++){
+            const rarity = rollRarity(rates);
+            if(rarity==='SSR') ssrCount++;
+        }
+
+        if(ssrCount >=1) successSSR++;
+        if(ssrCount ===0) zeroSSR++;
+
+        totalSSR += ssrCount;
+
+        if(ssrCount > bestSSR) bestSSR = ssrCount;
+        if(ssrCount < worstSSR) worstSSR = ssrCount;
+
+        latestPOV.push({
+            simulation:sim,
+            ssr:ssrCount
+        });
+    }
+
+    const chanceSSR = ((successSSR/simCount)*100).toFixed(2);
+    const chanceZero = ((zeroSSR/simCount)*100).toFixed(2);
+    const avgSSR = (totalSSR/simCount).toFixed(2);
+
+    document.getElementById('povResult').innerHTML = `
+    <div class='result-box'>
+        <p><strong>Paid Rolls:</strong> ${paidRolls}</p>
+        <p><strong>Free Rolls:</strong> ${freeRolls}</p>
+        <p><strong>Total Rolls:</strong> ${totalRolls}</p>
+        <p><strong>Chance ≥1 SSR:</strong> ${chanceSSR}%</p>
+        <p><strong>Chance 0 SSR:</strong> ${chanceZero}%</p>
+        <p><strong>Average SSR:</strong> ${avgSSR}</p>
+        <p><strong>Best SSR Result:</strong> ${bestSSR}</p>
+        <p><strong>Worst SSR Result:</strong> ${worstSSR}</p>
+        <hr style='margin:10px 0;'>
+        <p>Insight: Spending $${budget} gives approximately ${chanceSSR}% chance of obtaining at least 1 SSR.</p>
+    </div>
+    `;
+
+    addHistory(`Player POV: ${chanceSSR}% chance ≥1 SSR`);
+}
+
+function exportLatestCSV(){
+    if(latestResults.length===0){
+        alert('No simulation data');
+        return;
+    }
+
+    let csv = 'Roll,Rarity,Item,Cost\n';
+
+    latestResults.forEach(r=>{
+        csv += `${r.roll},${r.rarity},${r.item},${r.cost}\n`;
+    });
+
+    downloadCSV(csv,'latest_pull_result.csv');
+}
+
+function exportPOVCSV(){
+    if(latestPOV.length===0){
+        alert('No POV data');
+        return;
+    }
+
+    let csv = 'Simulation,SSR Count\n';
+
+    latestPOV.forEach(r=>{
+        csv += `${r.simulation},${r.ssr}\n`;
+    });
+
+    downloadCSV(csv,'player_pov_summary.csv');
+}
+
+function downloadCSV(content,fileName){
+    const blob = new Blob([content],{type:'text/csv'});
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    a.click();
+
+    URL.revokeObjectURL(url);
+}
+
+function addHistory(text){
+    historyData.unshift(text);
+
+    if(historyData.length > 10){
+        historyData.pop();
+    }
+
+    renderHistory();
+}
+
+function renderHistory(){
+    const history = document.getElementById('history');
+
+    history.innerHTML = historyData.map(h=>`<div class='history-item'>${h}</div>`).join('');
+}
+
+function clearHistory(){
+    historyData=[];
+    renderHistory();
+}
+
+['ssrRate','srRate','rRate','nRate'].forEach(id=>{
+    document.getElementById(id).addEventListener('input', validateRates);
+});
+
+renderItems();
+validateRates();
+</script>
+
+</body>
+</html>
